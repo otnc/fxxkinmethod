@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "fxxkinmethod",
-  "description": "Provides some fuckin' methods.",
+  "description": "Provides some fxxkin' methods.",
   "engines": {
     "node": ">=18"
   },
@@ -30,13 +30,13 @@
     "go",
     "printf"
   ],
-  "homepage": "https://github.com/otnc/fuckinmethod#readme",
+  "homepage": "https://github.com/otnc/fxxkinmethod#readme",
   "bugs": {
-    "url": "https://github.com/otnc/fuckinmethod/issues"
+    "url": "https://github.com/otnc/fxxkinmethod/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/otnc/fuckinmethod.git"
+    "url": "git+https://github.com/otnc/fxxkinmethod.git"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

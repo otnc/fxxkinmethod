@@ -1,6 +1,6 @@
-// fuckinmethod — console output that emulates other languages' print functions.
+﻿// fxxkinmethod 窶・console output that emulates other languages' print functions.
 // Each language is a namespace object; prefer the subpath exports
-// (`fuckinmethod/python`, …) when you only need one.
+// (`fxxkinmethod/python`, 窶ｦ) when you only need one.
 
 import { python } from "./languages/python.js";
 import { ruby } from "./languages/ruby.js";

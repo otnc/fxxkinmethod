@@ -1,21 +1,21 @@
-# Contribution Guide
+﻿# Contribution Guide
 
-**English** | [日本語](./CONTRIBUTING-ja.md)
+**English** | [譌･譛ｬ隱枉(./CONTRIBUTING-ja.md)
 
 Contributions Welcome! We'd be glad to have your help.
 You can contribute in the following ways.
 
-- **Create an Issue** — propose a new language or function, or report a bug.
-- **Pull Request** — fix a bug or typo, add a language, refactor the code.
-- **Share** — talk about `fuckinmethod` on your blog, X, and elsewhere.
-- **Use it** — try it in your own project and tell us how it went.
+- **Create an Issue** 窶・propose a new language or function, or report a bug.
+- **Pull Request** 窶・fix a bug or typo, add a language, refactor the code.
+- **Share** 窶・talk about `fxxkinmethod` on your blog, X, and elsewhere.
+- **Use it** 窶・try it in your own project and tell us how it went.
 
 > [!NOTE]
 >
-> This is a joke package — it reproduces how other languages print values to the
+> This is a joke package 窶・it reproduces how other languages print values to the
 > console. Accuracy is appreciated, but having fun comes first. If a proposal
 > makes the library less fun or much heavier, it may not be accepted. Don't worry
-> though — `fuckinmethod` is tested well and polished by its contributors, and
+> though 窶・`fxxkinmethod` is tested well and polished by its contributors, and
 > we'll try to keep it small, faithful, and a little bit cursed.
 
 ## Installing dependencies
@@ -30,7 +30,7 @@ npm install
 
 When bumping a dependency, keep two things in mind:
 
-- Don't break peer dependencies — a clean `npm install` should finish with no
+- Don't break peer dependencies 窶・a clean `npm install` should finish with no
   `ERESOLVE` / peer warnings.
 - Don't drop Node 18 support (the package targets `engines.node >= 18`).
 
@@ -73,14 +73,14 @@ Please add or update tests for any behavior you change. Each language lives unde
 Each language is a self-contained module. To add one (say, `perl`):
 
 1. Create `src/languages/perl.ts` that exports the individual functions **and** a
-   `perl` namespace object — follow an existing module such as
+   `perl` namespace object 窶・follow an existing module such as
    [`src/languages/c.ts`](./src/languages/c.ts).
 2. Add `src/languages/perl.test.ts`.
 3. Register it in [`src/index.ts`](./src/index.ts) (re-export it and add it to
    `languages`).
 4. Add the entry to [`tsup.config.ts`](./tsup.config.ts) and the subpath to
    `exports` in [`package.json`](./package.json), so that
-   `import { say } from "fuckinmethod/perl"` works in both ESM and CJS.
+   `import { say } from "fxxkinmethod/perl"` works in both ESM and CJS.
 5. Reuse the shared helpers in `src/internal/` (`stdout` / `stderr` and the
    C-style `sprintf`) rather than writing your own.
 
@@ -93,4 +93,4 @@ Open an Issue and include:
 - the output you got vs. what the real language prints.
 
 The closer the repro is to the real language's behavior, the faster we can make
-`fuckinmethod` match it.
+`fxxkinmethod` match it.
