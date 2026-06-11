@@ -1,0 +1,121 @@
+{
+  "name": "fxxkinmethod",
+  "description": "Provides some fuckin' methods.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:check": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "check": "npm run typecheck && npm run format:check && npm run lint:check && npm run test",
+    "fix": "npm run format && npm run lint:fix",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "license": "MIT",
+  "author": "otoneko.",
+  "type": "module",
+  "keywords": [
+    "joke",
+    "print",
+    "console",
+    "python",
+    "ruby",
+    "php",
+    "go",
+    "printf"
+  ],
+  "homepage": "https://github.com/otnc/fuckinmethod#readme",
+  "bugs": {
+    "url": "https://github.com/otnc/fuckinmethod/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/otnc/fuckinmethod.git"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./python": {
+      "import": {
+        "types": "./dist/python.d.ts",
+        "default": "./dist/python.js"
+      },
+      "require": {
+        "types": "./dist/python.d.cts",
+        "default": "./dist/python.cjs"
+      }
+    },
+    "./ruby": {
+      "import": {
+        "types": "./dist/ruby.d.ts",
+        "default": "./dist/ruby.js"
+      },
+      "require": {
+        "types": "./dist/ruby.d.cts",
+        "default": "./dist/ruby.cjs"
+      }
+    },
+    "./php": {
+      "import": {
+        "types": "./dist/php.d.ts",
+        "default": "./dist/php.js"
+      },
+      "require": {
+        "types": "./dist/php.d.cts",
+        "default": "./dist/php.cjs"
+      }
+    },
+    "./go": {
+      "import": {
+        "types": "./dist/go.d.ts",
+        "default": "./dist/go.js"
+      },
+      "require": {
+        "types": "./dist/go.d.cts",
+        "default": "./dist/go.cjs"
+      }
+    },
+    "./c": {
+      "import": {
+        "types": "./dist/c.d.ts",
+        "default": "./dist/c.js"
+      },
+      "require": {
+        "types": "./dist/c.d.cts",
+        "default": "./dist/c.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.4",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.61.0",
+    "vitest": "^3.2.6"
+  }
+}
