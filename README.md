@@ -1,4 +1,4 @@
-﻿# fxxkinmethod
+# fxxkinmethod
 
 [![npm version](https://img.shields.io/npm/v/fxxkinmethod.svg)](https://www.npmjs.com/package/fxxkinmethod)
 [![npm downloads](https://img.shields.io/npm/dm/fxxkinmethod.svg)](https://www.npmjs.com/package/fxxkinmethod)
@@ -8,9 +8,10 @@
 
 > Provides some fxxkin' methods.
 
-**English** | [譌･譛ｬ隱枉(./README-ja.md)
+**English** | [日本語](./README-ja.md)
 
-A joke package. It gives you `print`, `puts`, `var_dump`, `Println`, `printf`, and friends 窶・each one reproducing the quirks of how that language actually renders values to the terminal.
+A joke package. It gives you `print`, `puts`, `var_dump`, `Println`, `printf`, and friends —
+each one reproducing the quirks of how that language actually renders values to the terminal.
 
 Ships as both **ESM** and **CommonJS**, with full TypeScript types.
 
@@ -22,7 +23,7 @@ npm install fxxkinmethod
 
 ## Usage
 
-Import the language you want from its subpath 窶・this is the recommended style
+Import the language you want from its subpath — this is the recommended style
 (only what you use gets bundled):
 
 ```ts
@@ -67,13 +68,13 @@ c.printf("%5.2f\n", 3.14159);          //  3.14
 | `fxxkinmethod/go`      | `Print`, `Println`, `Printf`, `Sprint`, `Sprintln`, `Sprintf`, `Fprint`, `Fprintln`, `Fprintf` |
 | `fxxkinmethod/c`       | `printf`, `fprintf`, `sprintf`, `snprintf`, `puts`, `fputs`, `putchar`, `fputc`, `perror` |
 
-Functions that write to a stream take a stream argument or option: Python `print(窶ｦ, { file: "stderr" })`,
-Go `Fprintln(go.Stderr, 窶ｦ)`, C `fprintf(c.stderr, 窶ｦ)`. Ruby's `warn` and C's `perror` go to stderr.
+Functions that write to a stream take a stream argument or option: Python `print(…, { file: "stderr" })`,
+Go `Fprintln(go.Stderr, …)`, C `fprintf(c.stderr, …)`. Ruby's `warn` and C's `perror` go to stderr.
 
 ## Constants
 
 Each language also exports the names it spells differently from plain JS
-(things JS already has 窶・`true`, `false`, `null`, `NaN`, `Infinity` 窶・are not redefined):
+(things JS already has — `true`, `false`, `null`, `NaN`, `Infinity` — are not redefined):
 
 | Subpath                | Constants                                  |
 | ---------------------- | ------------------------------------------ |
@@ -96,15 +97,15 @@ end;
 
 ### The quirks it reproduces
 
-- **Python** 窶・`True` / `False` / `None`, lists as `[1, 'a', True]`, dicts as `{'a': 1}`,
+- **Python** — `True` / `False` / `None`, lists as `[1, 'a', True]`, dicts as `{'a': 1}`,
   and `print(..., { sep, end })` keyword-style options.
-- **Ruby** 窶・`puts` flattens arrays one-element-per-line and won't double a trailing newline;
+- **Ruby** — `puts` flattens arrays one-element-per-line and won't double a trailing newline;
   `p` prints the `inspect` form (`"hi"`, `nil`) and returns its argument.
-- **PHP** 窶・`echo true` prints `1`, `echo false` prints nothing; `var_dump` reports byte
-  lengths (`string(2) "hi"`); `print_r` reproduces the indented `Array ( 窶ｦ )` layout.
-- **Go** 窶・`fmt.Print` only inserts a space when neither neighbour is a string; slices print
+- **PHP** — `echo true` prints `1`, `echo false` prints nothing; `var_dump` reports byte
+  lengths (`string(2) "hi"`); `print_r` reproduces the indented `Array ( … )` layout.
+- **Go** — `fmt.Print` only inserts a space when neither neighbour is a string; slices print
   as `[1 2 3]`, maps as `map[a:1 b:2]`, nil as `<nil>`.
-- **C** 窶・`printf` supports `%d %i %u %o %x %X %b %f %e %g %s %c`, flags `-+ 0#`, width and
+- **C** — `printf` supports `%d %i %u %o %x %X %b %f %e %g %s %c`, flags `-+ 0#`, width and
   precision (including `*`); `puts` always appends `\n`.
 
 ## Contributing
@@ -114,4 +115,4 @@ open a pull request, and set up the project locally. Requires Node.js >= 18.
 
 ## License
 
-MIT ﾂｩ otoneko.
+MIT © otoneko.
