@@ -113,8 +113,7 @@ export function Sprintf(formatStr: string, ...args: unknown[]): string {
           break;
         case "X":
           body =
-            signPrefix(num, flags) +
-            Math.trunc(num).toString(16).toUpperCase();
+            signPrefix(num, flags) + Math.trunc(num).toString(16).toUpperCase();
           break;
         case "o":
           body = signPrefix(num, flags) + Math.trunc(num).toString(8);
