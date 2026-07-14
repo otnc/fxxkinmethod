@@ -46,8 +46,23 @@ function pad(
   zero: boolean
 ): string {
   if (!width || body.length >= width) return body;
-  const fill = (left ? " " : zero ? "0" : " ").repeat(width - body.length);
-  return left ? body + fill : fill + body;
+  const fill = width - body.length;
+  if (left) return body + " ".repeat(fill);
+  if (zero) {
+    // Zeros go after any leading sign, e.g. `%05d` of -42 is "-0042".
+    const m = /^([+\- ]?)([\s\S]*)$/.exec(body);
+    return (m?.[1] ?? "") + "0".repeat(fill) + (m?.[2] ?? body);
+  }
+  return " ".repeat(fill) + body;
+}
+
+// `+` forces a sign on positive numbers, ` ` reserves a space for it.
+// Negative numbers already carry their "-" from JS's own conversion.
+function signPrefix(n: number, flags: string): string {
+  if (n < 0) return "";
+  if (flags.includes("+")) return "+";
+  if (flags.includes(" ")) return " ";
+  return "";
 }
 
 const GO_SPEC = /%([-+ 0#]*)(\d+)?(?:\.(\d+))?([vdsqtfgGeExXobc%])/g;
@@ -73,7 +88,7 @@ export function Sprintf(formatStr: string, ...args: unknown[]): string {
       let body: string;
       switch (verb) {
         case "d":
-          body = String(Math.trunc(num));
+          body = signPrefix(num, flags) + String(Math.trunc(num));
           break;
         case "t":
           body = arg ? "true" : "false";
@@ -82,28 +97,30 @@ export function Sprintf(formatStr: string, ...args: unknown[]): string {
           body = JSON.stringify(String(arg ?? ""));
           break;
         case "f":
-          body = num.toFixed(prec ?? 6);
+          body = signPrefix(num, flags) + num.toFixed(prec ?? 6);
           break;
         case "e":
-          body = num.toExponential(prec ?? 6);
+          body = signPrefix(num, flags) + num.toExponential(prec ?? 6);
           break;
         case "g":
         case "G": {
           const s = prec !== undefined ? num.toPrecision(prec) : String(num);
-          body = verb === "G" ? s.toUpperCase() : s;
+          body = signPrefix(num, flags) + (verb === "G" ? s.toUpperCase() : s);
           break;
         }
         case "x":
-          body = Math.trunc(num).toString(16);
+          body = signPrefix(num, flags) + Math.trunc(num).toString(16);
           break;
         case "X":
-          body = Math.trunc(num).toString(16).toUpperCase();
+          body =
+            signPrefix(num, flags) +
+            Math.trunc(num).toString(16).toUpperCase();
           break;
         case "o":
-          body = Math.trunc(num).toString(8);
+          body = signPrefix(num, flags) + Math.trunc(num).toString(8);
           break;
         case "b":
-          body = Math.trunc(num).toString(2);
+          body = signPrefix(num, flags) + Math.trunc(num).toString(2);
           break;
         case "c":
           body = String.fromCodePoint(Math.trunc(num));

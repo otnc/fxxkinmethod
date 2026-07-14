@@ -55,6 +55,18 @@ describe("go.Printf / Sprintf", () => {
     expect(go.Sprintf("%-4d|", 42)).toBe("42  |");
     expect(go.Sprintf("100%%")).toBe("100%");
   });
+
+  it("keeps the sign before zero-padding on negative numbers", () => {
+    expect(go.Sprintf("%05d", -42)).toBe("-0042");
+    expect(go.Sprintf("%05.1f", -3.2)).toBe("-03.2");
+  });
+
+  it("honors the + and space flags on numeric verbs", () => {
+    expect(go.Sprintf("%+d", 7)).toBe("+7");
+    expect(go.Sprintf("%+05d", 42)).toBe("+0042");
+    expect(go.Sprintf("%+.1f", 3.2)).toBe("+3.2");
+    expect(go.Sprintf("% d", 7)).toBe(" 7");
+  });
 });
 
 describe("go.Sprint / Sprintln", () => {
